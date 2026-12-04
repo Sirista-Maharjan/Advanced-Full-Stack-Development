@@ -1,22 +1,36 @@
-<x-layouts.app title="Edit Course">
-    <h1>Edit Course</h1>
+@extends('layouts.app')
 
-    <form
-        action="{{ route('courses.update', $course) }}"
-        method="POST"
+@section('title', 'Edit Course')
+
+@section('content')
+
+<h1>Edit Course</h1>
+
+<form
+    action="{{ route('courses.update', $course) }}"
+    method="POST"
+>
+
+    @csrf
+
+    @method('PUT')
+
+    @include('course._form')
+
+    <button
+        type="submit"
+        class="btn btn-primary"
     >
-        @csrf
-        @method('PUT')
+        Update Course
+    </button>
 
-        <x-courses.form
-            :course="$course"
-            submit-label="Update Course"
-        />
-    </form>
+    <a
+        href="{{ route('courses.show', $course) }}"
+        class="btn btn-secondary"
+    >
+        Cancel
+    </a>
 
-    <p>
-        <a href="{{ route('courses.show', $course) }}">
-            Back to Course Details
-        </a>
-    </p>
-</x-layouts.app>
+</form>
+
+@endsection
