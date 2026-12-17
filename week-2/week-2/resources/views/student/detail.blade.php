@@ -4,57 +4,74 @@
 
 @section('content')
 
-<h1>Student Details</h1>
+<div class="mx-auto max-w-3xl">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">Student Details</h1>
+        <p class="mt-1 text-sm text-gray-500">
+            View information about this student.
+        </p>
+    </div>
 
-<p>
-    <strong>ID:</strong>
-    {{ $student->id }}
-</p>
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 px-6 py-4">
+            <h2 class="text-lg font-semibold text-gray-900">
+                {{ $student->name }}
+            </h2>
+        </div>
 
-<p>
-    <strong>Name:</strong>
-    {{ $student->name }}
-</p>
+        <div class="divide-y divide-gray-100 px-6">
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">ID</p>
+                <p class="text-sm text-gray-900 sm:col-span-2">{{ $student->id }}</p>
+            </div>
 
-<p>
-    <strong>Email:</strong>
-    {{ $student->email }}
-</p>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Name</p>
+                <p class="text-sm text-gray-900 sm:col-span-2">{{ $student->name }}</p>
+            </div>
 
-<p>
-    <strong>Phone:</strong>
-    {{ $student->phone }}
-</p>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Email</p>
+                <p class="break-words text-sm text-gray-900 sm:col-span-2">{{ $student->email }}</p>
+            </div>
 
-<p>
-    <strong>Address:</strong>
-    {{ $student->address }}
-</p>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Phone</p>
+                <p class="text-sm text-gray-900 sm:col-span-2">{{ $student->phone }}</p>
+            </div>
 
-<p>
-    <strong>Date of Birth:</strong>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Address</p>
+                <p class="whitespace-pre-line text-sm text-gray-900 sm:col-span-2">{{ $student->address }}</p>
+            </div>
 
-    {{ $student->date_of_birth?->format('d M Y') }}
-</p>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Date of Birth</p>
+                <p class="text-sm text-gray-900 sm:col-span-2">
+                    {{ $student->date_of_birth?->format('d M Y') }}
+                </p>
+            </div>
 
-<p>
-    <strong>Age:</strong>
+            <div class="grid grid-cols-1 gap-2 py-4 sm:grid-cols-3">
+                <p class="text-sm font-medium text-gray-500">Age</p>
+                <p class="text-sm text-gray-900 sm:col-span-2">
+                    {{ $student->age ?? 'Not available' }}
+                </p>
+            </div>
+        </div>
 
-    {{ $student->age ?? 'Not available' }}
-</p>
+        <div class="flex flex-col gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4 sm:flex-row">
+            <a href="{{ route('students.edit', $student) }}"
+               class="inline-flex justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+                Edit Student
+            </a>
 
-<a
-    href="{{ route('students.edit', $student) }}"
-    class="btn btn-primary"
->
-    Edit Student
-</a>
-
-<a
-    href="{{ route('students.index') }}"
-    class="btn btn-secondary"
->
-    Back to Students
-</a>
+            <a href="{{ route('students.index') }}"
+               class="inline-flex justify-center rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                Back to Students
+            </a>
+        </div>
+    </div>
+</div>
 
 @endsection

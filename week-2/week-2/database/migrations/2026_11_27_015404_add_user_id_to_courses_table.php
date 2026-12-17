@@ -8,16 +8,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            // nullable() is the SQLite-safe version from the guide; store() always sets the owner.
-            $table->foreignId('user_id')->nullable()->after('id')->constrained()->cascadeOnDelete();
+        // Skip if the column already exists (e.g. added earlier by hand)
+        if (Schema::hasColumn('users', 'role')) {
+            return;
+        }
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('role')->default('user')->after('password');
         });
     }
 
     public function down(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('user_id');
+        if (! Schema::hasColumn('users', 'role')) {
+            return;
+        }
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('role');
         });
     }
 };

@@ -4,60 +4,86 @@
 
 @section('content')
 
-<h1>Courses</h1>
+<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Courses</h1>
+        <p class="mt-1 text-sm text-gray-500">
+            Manage and view all available courses.
+        </p>
+    </div>
 
-<a href="{{ route('courses.create') }}" class="btn btn-primary mb-3">
-    Create Course
-</a>
+    <a
+        href="{{ route('courses.create') }}"
+        class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+    >
+        + Create Course
+    </a>
+</div>
 
-<div class="mb-3">
+<div class="mb-5">
     <input
         type="text"
         id="courseSearch"
-        class="form-control"
+        class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-md"
         placeholder="Search courses by name..."
         autocomplete="off"
     >
 </div>
 
-<div id="courseResults">
+<div id="courseResults" class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
 
-    <table class="table table-bordered table-striped">
-        <thead>
+    <table class="w-full min-w-[750px] divide-y divide-gray-200 text-left text-sm">
+        <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-600">
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
+                <th class="px-5 py-4">ID</th>
+                <th class="px-5 py-4">Name</th>
+                <th class="px-5 py-4">Duration</th>
+                <th class="px-5 py-4">Fee</th>
+                <th class="px-5 py-4">Difficulty</th>
+                <th class="px-5 py-4">Active</th>
+                <th class="px-5 py-4">Actions</th>
             </tr>
         </thead>
 
-        <tbody id="courseTableBody">
+        <tbody id="courseTableBody" class="divide-y divide-gray-100 text-gray-700">
         @forelse($courses as $course)
-            <tr>
-                <td>{{ $course->id }}</td>
-                <td>{{ $course->name }}</td>
-                <td>{{ $course->duration }} weeks</td>
-                <td>{{ number_format($course->fee, 2) }}</td>
-                <td>{{ $course->difficulty }}</td>
-                <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+            <tr class="hover:bg-gray-50">
+                <td class="px-5 py-4">{{ $course->id }}</td>
+                <td class="px-5 py-4 font-medium text-gray-900">{{ $course->name }}</td>
+                <td class="px-5 py-4">{{ $course->duration }} weeks</td>
+                <td class="px-5 py-4">{{ number_format($course->fee, 2) }}</td>
+                <td class="px-5 py-4">{{ $course->difficulty }}</td>
+                <td class="px-5 py-4">
+                    @if($course->is_active)
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">Yes</span>
+                    @else
+                        <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">No</span>
+                    @endif
+                </td>
 
-                <td>
-                    <a href="{{ route('courses.show', $course) }}">View</a>
+                <td class="whitespace-nowrap px-5 py-4">
+                    <a
+                        href="{{ route('courses.show', $course) }}"
+                        class="font-medium text-blue-600 hover:underline"
+                    >View</a>
 
                     @can('manage-course', $course)
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                        <a
+                            href="{{ route('courses.edit', $course) }}"
+                            class="ml-3 font-medium text-indigo-600 hover:underline"
+                        >Edit</a>
 
-                        <x-delete-form :action="route('courses.destroy', $course)" />
+                        <span class="ml-2 inline-block">
+                            <x-delete-form :action="route('courses.destroy', $course)" />
+                        </span>
                     @endcan
                 </td>
             </tr>
         @empty
             <tr>
-                <td colspan="7" class="text-center">No courses found.</td>
+                <td colspan="7" class="px-5 py-8 text-center text-gray-500">
+                    No courses found.
+                </td>
             </tr>
         @endforelse
         </tbody>
@@ -96,7 +122,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         tableBody.innerHTML = `
             <tr>
-                <td colspan="7" class="text-center">Searching...</td>
+                <td colspan="7" class="px-5 py-8 text-center text-gray-500">
+                    Searching...
+                </td>
             </tr>
         `;
 
@@ -124,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (data.courses.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="text-center">
+                        <td colspan="7" class="px-5 py-8 text-center text-gray-500">
                             No courses found.
                         </td>
                     </tr>
@@ -135,6 +163,7 @@ document.addEventListener('DOMContentLoaded', function () {
             data.courses.forEach(course => {
 
                 const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 text-gray-700 hover:bg-gray-50';
 
                 const values = [
                     course.id,
@@ -147,15 +176,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 values.forEach(value => {
                     const cell = document.createElement('td');
+                    cell.className = 'px-5 py-4';
                     cell.textContent = value;
                     row.appendChild(cell);
                 });
 
                 const actions = document.createElement('td');
+                actions.className = 'px-5 py-4';
 
                 const viewLink = document.createElement('a');
                 viewLink.href = `/courses/${course.id}`;
                 viewLink.textContent = 'View';
+                viewLink.className = 'font-medium text-blue-600 hover:underline';
+
                 actions.appendChild(viewLink);
 
                 row.appendChild(actions);
@@ -173,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             tableBody.innerHTML = `
                 <tr>
-                    <td colspan="7" class="text-center text-danger">
+                    <td colspan="7" class="px-5 py-8 text-center text-red-600">
                         Something went wrong. Please try again.
                     </td>
                 </tr>
